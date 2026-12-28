@@ -12,7 +12,7 @@
   "use strict";
   var C = window.CATALOG;
   var AMAZON_TAG = C.amazonTag || "storaboo-20";
-  var PRODUCTS = C.products || [];
+  var PRODUCTS = (C.products || []).filter(function (p) { return p.tags && String(p.tags).trim(); });
   var BATCH = 12;        // products per batch in search/filter results
   var SECTION_CAP = 8;   // products per category section on the home page
 
