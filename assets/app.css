@@ -1,0 +1,137 @@
+  :root{
+    --teal:#0d7a8c; --teal-dark:#074b5a; --teal-deep:#05333f;
+    --accent:#ff9f2e; --accent-dark:#f08c0a;
+    --ink:#16323a; --muted:#5b7178; --bg:#f4f8f9; --card:#ffffff;
+    --line:#dde8ea; --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  a{color:inherit}
+  button{font-family:inherit}
+
+  /* 1 — Trust bar */
+  .trustbar{background:var(--teal-deep);color:#dff0f2;text-align:center;font-size:.8rem;font-weight:600;padding:7px 10px;letter-spacing:.2px}
+
+  /* 2 — Hero (short, no carousel) */
+  header{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 60%,var(--teal-deep) 100%);color:#fff;padding:22px 16px 24px;text-align:center}
+  header .logo{width:76px;height:76px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 6px 20px rgba(0,0,0,.25);object-fit:cover}
+  header h1{font-size:2rem;font-weight:800;letter-spacing:.5px;margin-top:8px}
+  header h1 .boo{color:var(--accent)}
+  header .tagline{font-size:1.02rem;opacity:.94;margin-top:2px}
+  header .cta{display:inline-block;margin-top:14px;background:var(--accent);color:#231300;font-weight:700;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:.95rem}
+  header .cta:hover{background:var(--accent-dark)}
+  header .cta-tg{background:#229ED9;color:#fff;margin-left:8px}
+  header .cta-tg:hover{background:#1c86b9}
+
+  /* 3 — Disclosure at the top (LTK "Paid links" model) */
+  .disclosure{max-width:1120px;margin:12px auto 0;padding:0 14px}
+  .disclosure .box{background:#fff7ea;border:1px solid #f3ddba;border-radius:12px;padding:10px 14px;font-size:.85rem;color:#6b5518;display:flex;gap:10px;align-items:flex-start}
+  .disclosure .tag{flex:0 0 auto;background:var(--teal-deep);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:6px;margin-top:1px}
+
+  /* 4 — Sticky search + chips */
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(244,248,249,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 12px 8px;margin-top:14px}
+  .toolbar .inner{max-width:1120px;margin:0 auto}
+  .search{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;height:46px}
+  .search:focus-within{border-color:var(--teal)}
+  .search input{border:0;outline:0;flex:1;font-size:1rem;background:transparent;color:var(--ink)}
+  .search span{color:var(--muted);margin-right:8px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:0 0 auto;border:1.5px solid var(--teal);background:#fff;color:var(--teal-dark);font-weight:600;font-size:.88rem;padding:8px 15px;border-radius:999px;cursor:pointer;min-height:40px}
+  .chips button.active,.chips button:hover{background:var(--teal);color:#fff}
+  /* Subcategories (second chip row) */
+  .subchips{padding-top:6px}
+  .subchips button{border-color:var(--accent);color:var(--accent-dark);font-size:.8rem;padding:6px 12px;min-height:34px}
+  .subchips button.active,.subchips button:hover{background:var(--accent);color:#231300}
+
+  /* Sections */
+  main{max-width:1120px;margin:0 auto;padding:4px 14px 10px}
+  section{margin-top:28px}
+  section>h2{font-size:1.32rem;font-weight:800;color:var(--teal-deep);display:flex;align-items:center;gap:10px}
+  section>h2::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+  section .cat-sub{color:var(--muted);font-size:.9rem;margin:3px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+  @media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+  /* Card (Julianna Claire / LTK model) */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(7,75,90,.05)}
+  .card .imgwrap{position:relative;aspect-ratio:1/1;background:#eef4f5}
+  .card img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease}
+  .card img.ld{opacity:1}
+  .badge{position:absolute;left:8px;top:8px;background:rgba(5,51,63,.9);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.3px;padding:4px 9px;border-radius:999px;text-transform:uppercase;z-index:2}
+  .badge.hot{background:#d9480f}
+  .card .body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .card .brand{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--teal)}
+  .card h3{font-size:.97rem;font-weight:700;line-height:1.28}
+  .card .benefit{font-size:.84rem;color:var(--muted);flex:1}
+  .card .proof{font-size:.8rem;font-weight:700;color:#8a5a00}
+  .btn{margin-top:7px;display:block;text-align:center;text-decoration:none;background:var(--accent);color:#231300;font-weight:700;font-size:.92rem;padding:12px 10px;border-radius:10px;min-height:48px;line-height:24px}
+  .btn:hover{background:var(--accent-dark)}
+  .loadmore{display:block;margin:16px auto 0;background:#fff;border:1.5px solid var(--teal);color:var(--teal-dark);font-weight:700;font-size:.92rem;padding:12px 26px;border-radius:999px;cursor:pointer;min-height:48px}
+  .loadmore:hover{background:var(--teal);color:#fff}
+  #resultsSentinel{height:1px}
+
+  /* Shop by room tiles (LTK collections w/ counts) */
+  .rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:760px){.rooms{grid-template-columns:repeat(4,1fr)}}
+  .room{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;box-shadow:0 2px 8px rgba(7,75,90,.05)}
+  .room .rtile{width:100%;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:linear-gradient(135deg,#e6f2f4,#fdf0dd)}
+  .room img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease}
+  .room img.ld{opacity:1}
+  .room .rbody{padding:10px 12px 12px}
+  .room .rname{font-weight:800;font-size:1rem;color:var(--teal-deep)}
+  .room .rcount{color:var(--muted);font-size:.84rem}
+  .room.future{border-style:dashed}
+  .room.future .rcount{color:var(--accent-dark);font-weight:700}
+
+  /* Videos strip */
+  .vstrip{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .vstrip .card{flex:0 0 62%;scroll-snap-align:start}
+  @media(min-width:640px){.vstrip .card{flex-basis:31%}}
+  @media(min-width:980px){.vstrip .card{flex-basis:23%}}
+  .play{position:absolute;right:8px;top:8px;background:rgba(5,51,63,.9);color:#fff;font-size:.66rem;font-weight:800;padding:4px 9px;border-radius:999px;z-index:2}
+
+  /* How I pick / FAQ */
+  .howbox{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .howbox ul{list-style:none;display:grid;gap:12px}
+  @media(min-width:760px){.howbox ul{grid-template-columns:repeat(3,1fr)}}
+  .howbox li{font-size:.92rem;color:var(--muted)}
+  .howbox li strong{display:block;color:var(--ink);font-size:.98rem;margin-bottom:3px}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer;font-size:.96rem}
+  details p{color:var(--muted);font-size:.9rem;margin-top:7px}
+
+  /* 11 — Footer */
+  footer{background:var(--teal-deep);color:#cfe3e7;margin-top:38px;padding:26px 16px 30px;text-align:center}
+  footer .flogo{width:52px;height:52px;border-radius:50%;background:#fff;padding:3px;object-fit:cover}
+  footer p{font-size:.82rem;max-width:660px;margin:10px auto 0;line-height:1.55}
+  footer .fine{opacity:.65;font-size:.75rem}
+  .hidden{display:none!important}
+
+  /* Product numbers, this-week videos strip, card flash */
+  .pnum{position:absolute;left:8px;bottom:8px;background:var(--accent);color:#231300;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .weekstrip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+  .weekstrip::-webkit-scrollbar{display:none}
+  .wk{flex:0 0 128px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;box-shadow:0 2px 8px rgba(7,75,90,.05)}
+  .wk img{width:100%;height:88px;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease}
+  .wk img.ld{opacity:1}
+  .wk .wk-n{display:block;font-size:.7rem;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.5px;padding:7px 9px 0}
+  .wk .wk-t{display:block;font-size:.82rem;font-weight:700;line-height:1.25;padding:2px 9px 10px}
+  @keyframes flashRing{0%,100%{box-shadow:0 2px 8px rgba(7,75,90,.05)}50%{box-shadow:0 0 0 4px var(--accent),0 4px 18px rgba(240,140,10,.45)}}
+  .card.flash{animation:flashRing .8s ease-in-out 3}
+
+  /* v2 — Photo zoom (lightbox) + lite YouTube embeds */
+  .card .imgwrap img{cursor:zoom-in}
+  .card .imgwrap.has-video img{cursor:pointer}
+  .playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:0;background:rgba(216,38,38,.93);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0 0 0 5px;z-index:3}
+  .playbtn:hover{background:rgba(190,25,25,.97)}
+  .zoombtn{position:absolute;right:8px;bottom:8px;width:37px;height:37px;border-radius:50%;border:0;background:rgba(5,51,63,.85);color:#fff;cursor:pointer;font-size:.95rem;z-index:3;display:flex;align-items:center;justify-content:center}
+  .card .imgwrap.playing{aspect-ratio:9/16;max-height:440px;background:#000}
+  .card .imgwrap iframe{width:100%;height:100%;border:0;display:block}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(4,24,30,.94);display:none;align-items:center;justify-content:center;padding:14px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 12px 44px rgba(0,0,0,.5)}
+  .lb-close{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.55rem;cursor:pointer;line-height:1;z-index:2}
+  .lb-close:hover{background:rgba(255,255,255,.3)}
