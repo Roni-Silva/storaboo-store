@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Storaboo — Home &amp; Kitchen Finds That Actually Work</title>
 <meta name="description" content="Storaboo curates best-selling home & kitchen finds on Amazon: organization, kitchen, cleaning and bathroom picks — many featured in our videos.">
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
 
-<!-- 1 · Trust bar -->
-<div class="trustbar">✓ Tested in real homes &nbsp;·&nbsp; ✓ Prices live on Amazon &nbsp;·&nbsp; ✓ New finds every week</div>
+<!-- 1 · Trust bar (one line) -->
+<div class="trustbar">Every find hand-checked, one by one &nbsp;·&nbsp; You check out on Amazon</div>
 
-<!-- 2 · Hero -->
+<!-- 2 · Hero (solid, one primary CTA) -->
 <header>
   <img class="logo" id="logoImg" alt="Storaboo logo — a friendly ghost holding a box of kitchen finds">
   <h1>Stora<span class="boo">boo</span></h1>
   <p class="tagline">Home &amp; kitchen finds that actually work</p>
-  <a class="cta" href="#favorites">Shop the favorites ↓</a>
-  <a class="cta cta-tg" href="https://t.me/storaboo" target="_blank" rel="noopener">✈️ Get daily deals on Telegram</a>
+  <a class="cta" href="#favorites">Shop the favorites</a>
+  <a class="cta-ghost" href="https://t.me/storaboo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.8 19.3c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L7.6 13.2 2.9 11.7c-1-.3-1-1 .2-1.5l18.4-7.1c.9-.3 1.6.2 1.4 1.5Z"/></svg> Get daily deals on Telegram</a>
 </header>
 
 <!-- 3 · Disclosure (visible before any product) -->
@@ -32,7 +33,7 @@
 <!-- 4 · Sticky search + category chips -->
 <div class="toolbar">
   <div class="inner">
-    <label class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Search finds: under sink, drawers, pantry… or a store #number" aria-label="Search products"></label>
+    <label class="search"><svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m21 21-5.5-5.5"/></svg><input id="search" type="search" placeholder="Search finds: under sink, drawers, pantry… or a store #number" aria-label="Search products"></label>
     <div class="chips" id="chips" role="navigation" aria-label="Categories"></div>
     <div class="chips subchips hidden" id="subchips" role="navigation" aria-label="Subcategories"></div>
   </div>
@@ -41,28 +42,28 @@
 <main id="main">
   <!-- 4b · This week's videos -->
   <section id="weekvideos">
-    <h2>📺 As Seen in This Week's Videos</h2>
-    <p class="cat-sub">The 7 finds from this week's Shorts — in the videos we call them by their store numbers. Tap one to jump to its card.</p>
+    <h2>As Seen in This Week's Videos</h2>
+    <p class="cat-sub">The finds from this week's Shorts — in the videos we call them by their store numbers. Tap one to jump to its page.</p>
     <div class="weekstrip" id="weekStrip"></div>
   </section>
 
   <!-- 5 · Trending -->
   <section id="trending">
-    <h2>🔥 Trending Now</h2>
+    <h2>Trending Now</h2>
     <p class="cat-sub">The finds blowing up in our latest videos and on Amazon this week.</p>
     <div class="grid" data-grid="trending"></div>
   </section>
 
   <!-- 6 · Favorites -->
   <section id="favorites">
-    <h2>⭐ Storaboo Favorites</h2>
+    <h2>Storaboo Favorites</h2>
     <p class="cat-sub">Our most-loved picks — the ones we'd buy again first.</p>
     <div class="grid" data-grid="favorites"></div>
   </section>
 
   <!-- 7 · Shop by room -->
   <section id="rooms">
-    <h2>🏠 Shop by Room</h2>
+    <h2>Shop by Room</h2>
     <p class="cat-sub">Start with the room that's driving you nuts.</p>
     <div class="rooms" id="roomTiles"></div>
   </section>
@@ -70,27 +71,40 @@
 
   <!-- 8 · Videos -->
   <section id="videos">
-    <h2>🎬 As Seen in Our Videos</h2>
+    <h2>As Seen in Our Videos</h2>
     <p class="cat-sub">Every one of these was demoed by our presenters on YouTube, TikTok &amp; Reels — watch the product in action, then check it on Amazon.</p>
     <div class="vstrip" data-grid="videos"></div>
   </section>
 
-  <!-- 9 · How I pick -->
+  <!-- 9 · How we pick -->
   <section id="how">
-    <h2>🧐 How We Pick Products</h2>
+    <h2>How We Pick Products</h2>
     <p class="cat-sub">Listing isn't curating. Every find here passed three checks:</p>
     <div class="howbox">
       <ul>
-        <li><strong>⭐ Proven on Amazon</strong>Best sellers with 4.4+ stars and thousands of real buyer ratings — no mystery no-name gear.</li>
-        <li><strong>🎥 Demoed on video</strong>Our top picks get a hands-on style demo in our Shorts before they earn a "favorite" spot.</li>
-        <li><strong>🔗 Links re-checked weekly</strong>We review every link and swap out anything that's out of stock or no longer earns its place.</li>
+        <li><strong>Proven on Amazon</strong>Best sellers with 4.4+ stars and thousands of real buyer ratings — no mystery no-name gear.</li>
+        <li><strong>Demoed on video</strong>Our top picks get a hands-on style demo in our Shorts before they earn a "favorite" spot.</li>
+        <li><strong>Links re-checked weekly</strong>We review every link and swap out anything that's out of stock or no longer earns its place.</li>
       </ul>
     </div>
   </section>
 
-  <!-- 10 · FAQ -->
+  <!-- 10 · Trust block: the purchase happens on Amazon -->
+  <section id="trust">
+    <h2>Your Purchase Happens on Amazon</h2>
+    <p class="cat-sub">Storaboo is a curated showcase — we never take your payment, and we never ship anything ourselves.</p>
+    <div class="howbox">
+      <ul>
+        <li><strong>Payment &amp; checkout</strong>Every button opens the product on Amazon.com, where you pay with your own Amazon account.</li>
+        <li><strong>Shipping &amp; delivery</strong>Amazon handles shipping, tracking and delivery — including Prime, where available.</li>
+        <li><strong>Returns &amp; refunds</strong>Changed your mind? Returns and refunds follow Amazon's own policy, handled by Amazon support.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 · FAQ -->
   <section id="faq">
-    <h2>❓ Quick Questions</h2>
+    <h2>Quick Questions</h2>
     <p class="cat-sub">The four things people ask us most.</p>
     <details><summary>Where do I actually buy?</summary><p>On Amazon. Every button on this page opens the product on Amazon.com, where you check out with your own Amazon account — we never take your payment here.</p></details>
     <details><summary>Why don't you show prices?</summary><p>Amazon prices change all the time, and affiliate rules don't let us print a price that might go stale. The price on Amazon when you tap the button is the real, current one.</p></details>
@@ -106,18 +120,55 @@
     <div id="resultsSentinel" aria-hidden="true"></div>
     <button class="loadmore hidden" id="resultsMore" type="button">Load more finds</button>
   </section>
+
+  <!-- Product page (opened via #produto-N, week strip, or a product search) -->
+  <section id="productPage" class="hidden">
+    <button class="backbtn" id="productBack" type="button">← Back to all finds</button>
+    <div id="productDetail"></div>
+  </section>
 </main>
 
-<!-- 11 · Footer -->
+<!-- Sticky CTA bar (product page, mobile-first) -->
+<div class="stickybar hidden" id="stickyBar">
+  <span class="sb-proof" id="stickyProof"></span>
+  <a class="btn sb-btn" id="stickyBtn" href="#" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+</div>
+
+<!-- 12 · Footer -->
 <footer>
   <img class="flogo" id="flogoImg" alt="">
+  <p class="fname">Storaboo</p>
+  <p>Home &amp; kitchen finds that actually work — hand-checked picks, demoed in our videos, sold and shipped by Amazon.</p>
+
+  <div class="fcols">
+    <div class="fcol">
+      <h3>About</h3>
+      <a href="#how">How we pick products</a>
+      <a href="#trust">How buying works</a>
+      <a href="#faq">Quick questions</a>
+    </div>
+    <div class="fcol">
+      <h3>Good to know</h3>
+      <details><summary>About Storaboo</summary><p>Storaboo is a small curation project: we hunt down home &amp; kitchen products that are already proven on Amazon — strong ratings, real sales, honest reviews — demo the best of them in short videos, and keep every pick in one numbered store so you can find it again in seconds.</p></details>
+      <details><summary>How buying works</summary><p>We don't sell or ship anything. Tap "View on Amazon" and you'll land on the product page at Amazon.com, where you check out with your own Amazon account. Prices and availability are Amazon's, shown live at checkout.</p></details>
+      <details><summary>Shipping &amp; returns</summary><p>Shipping, delivery and returns are handled entirely by Amazon, under Amazon's own policies — including Prime delivery where available and Amazon's standard return window. For any order issue, Amazon support is the team that can help.</p></details>
+      <details><summary>Privacy</summary><p>This page has no accounts, no checkout and no tracking forms. We don't collect or store your personal data. When you tap a product button, you leave Storaboo and Amazon's own privacy policy applies from there.</p></details>
+    </div>
+    <div class="fcol">
+      <h3>Contact &amp; channels</h3>
+      <a href="https://t.me/storaboo" target="_blank" rel="noopener">Telegram — @storaboo</a>
+      <a href="https://www.instagram.com/storaboo.home" target="_blank" rel="noopener">Instagram — @storaboo.home</a>
+      <a href="https://www.youtube.com/@storaboo" target="_blank" rel="noopener">YouTube — @storaboo</a>
+    </div>
+  </div>
+
   <p><strong>Disclosure:</strong> As an Amazon Associate, Storaboo earns from qualifying purchases. When you buy through links on this page, we may earn a small commission at no extra cost to you.</p>
   <p>As an Amazon Associate I earn from qualifying purchases.</p>
   <p class="fine">Our videos feature friendly AI-generated presenters — the product demos show the real items in use. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Product images belong to their respective brands.</p>
   <p class="fine">Links last checked: December 2026 · © 2026 Storaboo — Home &amp; kitchen finds that actually work.</p>
 </footer>
 
-<!-- v2 — Photo zoom lightbox -->
+<!-- Photo zoom lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged product photo">
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
   <img id="lbImg" src="" alt="">

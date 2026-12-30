@@ -63,20 +63,22 @@
   }
 
   /* ---------- Card ---------- */
+  var ZOOM_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m21 21-5.5-5.5"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg>';
   function badgeHTML(p) {
-    if (p.badge) return '<span class="badge' + (p.badge === "Viral" ? " hot" : "") + '">' + (p.badge === "Viral" ? "🔥 " : "") + p.badge + '</span>';
-    if (p.video) return '<span class="badge">▶ As seen in our video</span>';
+    if (p.badge) return '<span class="badge">' + p.badge + '</span>';
+    if (p.video) return '<span class="badge">As seen in our video</span>';
     return "";
   }
   function cardHTML(p, inVideoStrip) {
     var btn = p.asin
-      ? '<a class="btn" href="' + amazonUrl(p.asin) + '" target="_blank" rel="nofollow sponsored noopener">Check price on Amazon</a>'
-      : '<span class="btn" style="background:#e3ebec;color:#8aa0a5;pointer-events:none">Link coming soon</span>';
+      ? '<a class="btn" href="' + amazonUrl(p.asin) + '" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>'
+      : '<span class="btn disabled">Link coming soon</span>';
     var proof = p.proof ? '<div class="proof">' + p.proof + '</div>' : "";
+    var onamz = p.asin ? '<div class="onamz">Available on Amazon</div>' : "";
     var play = inVideoStrip ? '<span class="play">▶ VIDEO</span>' : "";
-    var playBtn = p.yt ? '<button class="playbtn" type="button" aria-label="Play product video">▶</button><button class="zoombtn" type="button" aria-label="Enlarge photo">🔍</button>' : "";
-    return '<article class="card" data-asin="' + (p.asin || "") + '" data-num="' + p.num + '"><div class="imgwrap' + (p.yt ? ' has-video' : '') + '" data-yt="' + (p.yt || "") + '">' + imgTag(p) + badgeHTML(p) + play + playBtn + '<span class="pnum">#' + p.num + '</span></div>' +
-      '<div class="body"><div class="brand">' + p.brand + '</div><h3>' + p.title + '</h3><p class="benefit">' + p.benefit + '</p>' + proof + btn + '</div></article>';
+    var playBtn = p.yt ? '<button class="playbtn" type="button" aria-label="Play product video">▶</button><button class="zoombtn" type="button" aria-label="Enlarge photo">' + ZOOM_SVG + '</button>' : "";
+    return '<article class="card" data-asin="' + (p.asin || "") + '" data-num="' + p.num + '"><div class="imgwrap' + (p.yt ? ' has-video' : '') + '" data-yt="' + (p.yt || "") + '">' + imgTag(p) + badgeHTML(p) + play + playBtn + '<span class="pnum">No. ' + p.num + '</span></div>' +
+      '<div class="body"><div class="brand">' + p.brand + '</div><h3>' + p.title + '</h3><p class="benefit">' + p.benefit + '</p>' + proof + onamz + btn + '</div></article>';
   }
 
   /* ---------- Logo ---------- */
@@ -113,7 +115,7 @@
   tiles.innerHTML = C.categories.map(function (c) {
     var n = PRODUCTS.filter(function (p) { return p.cat === c.id; }).length;
     if (c.future || n === 0) {
-      return '<button class="room future" type="button" data-room="' + c.id + '"><span class="rtile">' + c.emoji + '</span>' +
+      return '<button class="room future" type="button" data-room="' + c.id + '"><span class="rtile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.2v7.6a2 2 0 0 1-1 1.73l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 15.8V8.2a2 2 0 0 1 1-1.73l7-4a2 2 0 0 1 2 0l7 4a2 2 0 0 1 1 1.73Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>' +
         '<span class="rbody" style="display:block"><span class="rname">' + c.name + '</span><br><span class="rcount">Coming soon — new finds on the way →</span></span></button>';
     }
     return '<button class="room" type="button" data-room="' + c.id + '">' + tileImgTag(c) +
@@ -140,8 +142,18 @@
   });
 
   /* ---------- Editorial × results modes ---------- */
-  var editorial = ["weekvideos", "trending", "favorites", "rooms", "videos", "how", "faq"].map(function (id) { return document.getElementById(id); });
+  var editorial = ["weekvideos", "trending", "favorites", "rooms", "videos", "how", "trust", "faq"].map(function (id) { return document.getElementById(id); });
   var roomSectionsEl = document.getElementById("roomSections");
+  var productSec = document.getElementById("productPage");
+  var productDetail = document.getElementById("productDetail");
+  var stickyBar = document.getElementById("stickyBar");
+  var stickyProof = document.getElementById("stickyProof");
+  var stickyBtn = document.getElementById("stickyBtn");
+  function hideProductPage() {
+    productSec.classList.add("hidden");
+    stickyBar.classList.add("hidden");
+    document.body.classList.remove("has-stickybar");
+  }
   var resultsSec = document.getElementById("results");
   var resultsGrid = document.getElementById("resultsGrid");
   var resultsTitle = document.getElementById("resultsTitle");
@@ -151,6 +163,7 @@
   var currentResults = [], shownResults = 0;
 
   function showEditorial() {
+    hideProductPage();
     editorial.forEach(function (el) { el.classList.remove("hidden"); });
     roomSectionsEl.classList.remove("hidden");
     resultsSec.classList.add("hidden");
@@ -165,12 +178,13 @@
     resultsMore.classList.toggle("hidden", shownResults >= currentResults.length);
   }
   function showResults(title, list) {
+    hideProductPage();
     editorial.forEach(function (el) { el.classList.add("hidden"); });
     roomSectionsEl.classList.add("hidden");
     resultsSec.classList.remove("hidden");
     resultsTitle.textContent = title;
     currentResults = list; shownResults = 0;
-    resultsGrid.innerHTML = list.length ? "" : '<p class="cat-sub">No finds here yet — we add new ones every week. 👀</p>';
+    resultsGrid.innerHTML = list.length ? "" : '<p class="cat-sub">No finds here yet — we add new ones every week.</p>';
     addResultBatch();
     resultsCount.textContent = list.length + (list.length === 1 ? " find" : " finds");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -217,20 +231,60 @@
     renderSubchips(catId, sub);
     showResults(sub ? c.name + " · " + sub : c.name, filterProducts(catId, sub));
   }
+  /* Product page: big photo, full name, Amazon proof, real details from the
+     catalog (brand / category / subcategory / store # / ASIN — nothing invented),
+     video when we have one, and a sticky buy bar that never scrolls away. */
+  function productHTML(p) {
+    var c = catById(p.cat);
+    var proof = p.proof ? '<div class="proof">' + p.proof + '</div>' : "";
+    var playBtn = p.yt ? '<button class="playbtn" type="button" aria-label="Play product video">▶</button><button class="zoombtn" type="button" aria-label="Enlarge photo">' + ZOOM_SVG + '</button>' : "";
+    var btn = p.asin
+      ? '<a class="btn" href="' + amazonUrl(p.asin) + '" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>'
+      : '<span class="btn disabled">Link coming soon</span>';
+    var specs = '<div class="specs"><h3>Details</h3><dl>' +
+      '<dt>Brand</dt><dd>' + esc(p.brand) + '</dd>' +
+      '<dt>Category</dt><dd>' + esc(c ? c.name : "") + (p.sub ? ' · ' + esc(p.sub) : "") + '</dd>' +
+      '<dt>Store #</dt><dd>No. ' + p.num + ' — the number we use in our videos</dd>' +
+      (p.asin ? '<dt>ASIN</dt><dd>' + esc(p.asin) + '</dd>' : "") +
+      '<dt>Sold by</dt><dd>Amazon.com — checkout, shipping and returns handled by Amazon</dd>' +
+      '</dl></div>';
+    return '<div class="pwrap"><div class="imgwrap' + (p.yt ? ' has-video' : '') + '" data-yt="' + (p.yt || "") + '">' + imgTag(p) + badgeHTML(p) + playBtn + '</div>' +
+      '<div class="pinfo"><div class="brand">' + p.brand + '</div><h2>' + p.name + '</h2>' + proof +
+      '<p class="benefit">' + p.benefit + '</p>' + specs +
+      (p.asin ? '<div class="onamz">Available on Amazon</div>' + btn : btn) +
+      '<p class="pnote">Price and availability are shown live on Amazon when you tap the button — we never print a price here, so it can\'t go stale. As an Amazon Associate, Storaboo earns from qualifying purchases, at no extra cost to you.</p>' +
+      '</div></div>';
+  }
   function openProduct(num) {
     var p = byNum(num);
     chipsEl.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
     subchipsEl.classList.add("hidden");
-    showResults("Find #" + num + " in the store", p ? [p] : []);
-    if (p) {
-      var card = resultsGrid.querySelector(".card");
-      if (card) {
-        setTimeout(function () { card.classList.add("flash"); }, 60);
-        setTimeout(function () { card.classList.remove("flash"); }, 3200);
-      }
-      try { history.replaceState(null, "", "#produto-" + num); } catch (e) {}
+    if (!p) { showResults("Find #" + num + " in the store", []); return; }
+    editorial.forEach(function (el) { el.classList.add("hidden"); });
+    roomSectionsEl.classList.add("hidden");
+    resultsSec.classList.add("hidden");
+    productDetail.innerHTML = productHTML(p);
+    watchImgs(productDetail);
+    productSec.classList.remove("hidden");
+    if (p.asin) {
+      stickyProof.textContent = p.proof || "Available on Amazon";
+      stickyBtn.href = amazonUrl(p.asin);
+      stickyBar.classList.remove("hidden");
+      document.body.classList.add("has-stickybar");
+    } else {
+      stickyBar.classList.add("hidden");
+      document.body.classList.remove("has-stickybar");
     }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    try { history.replaceState(null, "", "#produto-" + num); } catch (e) {}
   }
+  document.getElementById("productBack").addEventListener("click", function () {
+    setActiveChip(0);
+    document.getElementById("search").value = "";
+    showEditorial();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
   function searchProducts(q) {
     q = String(q || "").trim().toLowerCase();
     if (!q) return null;
@@ -249,7 +303,7 @@
 
   /* ---------- Chips ---------- */
   var chipsEl = document.getElementById("chips");
-  var chipDefs = [{ label: "All", mode: "all" }, { label: "🔥 Trending", mode: "anchor", target: "trending" }, { label: "⭐ Favorites", mode: "anchor", target: "favorites" }]
+  var chipDefs = [{ label: "All", mode: "all" }, { label: "Trending", mode: "anchor", target: "trending" }, { label: "Favorites", mode: "anchor", target: "favorites" }]
     .concat(C.categories.map(function (c) { return { label: c.name, mode: "category", target: c.id }; }));
   chipsEl.innerHTML = chipDefs.map(function (d, i) {
     return '<button type="button" data-i="' + i + '"' + (i === 0 ? ' class="active"' : "") + ">" + d.label + "</button>";
@@ -282,7 +336,8 @@
     chipsEl.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
     subchipsEl.classList.add("hidden");
     var res = searchProducts(raw);
-    if (res.type === "num") showResults("Find #" + res.num + " in the store", res.list);
+    if (res.type === "num" && res.list.length) openProduct(res.num);
+    else if (res.type === "num") showResults("Find #" + res.num + " in the store", res.list);
     else showResults('Results for "' + raw.trim() + '"', res.list);
   });
 
@@ -332,7 +387,7 @@
       if (img) openLightbox(img);
       return;
     }
-    var wrap = e.target.closest(".card .imgwrap");
+    var wrap = e.target.closest(".imgwrap");
     if (!wrap || wrap.classList.contains("playing")) return;
     if (wrap.getAttribute("data-yt")) { playVideo(wrap); return; }
     var im = wrap.querySelector("img");
